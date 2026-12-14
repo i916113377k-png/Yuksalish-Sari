@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yuksalish Sari - Платформа для обучения</title>
+    <link rel="icon" href="logo.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Экран приветствия -->
+    <div id="welcome-screen" class="screen active">
+        <div class="container">
+            <div class="logo-container">
+                <img src="logo.svg" alt="Yuksalish Sari" class="app-logo">
+                <h1>Yuksalish Sari</h1>
+                <p class="tagline">Путь к знаниям начинается здесь</p>
+            </div>
+            <div class="user-type-selection">
+                <button class="btn btn-primary" onclick="showLogin('student')">
+                    <span class="icon">🎓</span>
+                    Я ученик
+                </button>
+                <button class="btn btn-secondary" onclick="showLogin('teacher')">
+                    <span class="icon">👨‍🏫</span>
+                    Я учитель
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Экран входа -->
+    <div id="login-screen" class="screen">
+        <div class="container">
+            <button class="back-btn" onclick="showWelcome()">← Назад</button>
+            <div class="login-card">
+                <h2 id="login-title">Вход</h2>
+                <form id="login-form" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="username">Имя пользователя</label>
+                        <input type="text" id="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Пароль</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Войти</button>
+                </form>
+                <p class="form-footer">
+                    Нет аккаунта? <a href="#" onclick="alert('Функция регистрации будет добавлена')">Зарегистрироваться</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Панель ученика -->
+    <div id="student-dashboard" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="logo.svg" alt="Logo" class="nav-logo">
+                <span>Yuksalish Sari</span>
+            </div>
+            <div class="nav-user">
+                <span id="student-name">Ученик</span>
+                <button class="btn btn-small" onclick="logout()">Выход</button>
+            </div>
+        </nav>
+        
+        <div class="dashboard-container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📚</div>
+                    <div class="stat-info">
+                        <h3>Курсы</h3>
+                        <p class="stat-value">5</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3>Выполнено</h3>
+                        <p class="stat-value">12</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏱️</div>
+                    <div class="stat-info">
+                        <h3>В процессе</h3>
+                        <p class="stat-value">3</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⭐</div>
+                    <div class="stat-info">
+                        <h3>Баллы</h3>
+                        <p class="stat-value">450</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Мои курсы</h2>
+                <div class="courses-grid">
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h3>Математика</h3>
+                            <span class="badge badge-blue">Активен</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 65%"></div>
+                        </div>
+                        <p class="course-progress">65% завершено</p>
+                        <button class="btn btn-primary btn-small">Продолжить</button>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h3>Английский язык</h3>
+                            <span class="badge badge-green">Активен</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%"></div>
+                        </div>
+                        <p class="course-progress">40% завершено</p>
+                        <button class="btn btn-primary btn-small">Продолжить</button>
+                    </div>
+
+                    <div class="course-card">
+                        <div class="course-header">
+                            <h3>Физика</h3>
+                            <span class="badge badge-blue">Активен</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 80%"></div>
+                        </div>
+                        <p class="course-progress">80% завершено</p>
+                        <button class="btn btn-primary btn-small">Продолжить</button>
+                    </div>
+
+                    <div class="course-card new-course">
+                        <div class="add-icon">+</div>
+                        <p>Добавить новый курс</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Задания</h2>
+                <div class="assignments-list">
+                    <div class="assignment-item">
+                        <div class="assignment-info">
+                            <h4>Решение уравнений</h4>
+                            <p>Математика • Срок: 20 декабря</p>
+                        </div>
+                        <span class="badge badge-orange">Скоро срок</span>
+                    </div>
+                    <div class="assignment-item">
+                        <div class="assignment-info">
+                            <h4>Эссе о природе</h4>
+                            <p>Литература • Срок: 25 декабря</p>
+                        </div>
+                        <span class="badge badge-blue">Новое</span>
+                    </div>
+                    <div class="assignment-item">
+                        <div class="assignment-info">
+                            <h4>Лабораторная работа №3</h4>
+                            <p>Физика • Срок: 18 декабря</p>
+                        </div>
+                        <span class="badge badge-red">Срочно</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Панель учителя -->
+    <div id="teacher-dashboard" class="screen">
+        <nav class="navbar">
+            <div class="nav-brand">
+                <img src="logo.svg" alt="Logo" class="nav-logo">
+                <span>Yuksalish Sari</span>
+            </div>
+            <div class="nav-user">
+                <span id="teacher-name">Учитель</span>
+                <button class="btn btn-small" onclick="logout()">Выход</button>
+            </div>
+        </nav>
+        
+        <div class="dashboard-container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3>Учеников</h3>
+                        <p class="stat-value">48</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📖</div>
+                    <div class="stat-info">
+                        <h3>Курсы</h3>
+                        <p class="stat-value">6</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-info">
+                        <h3>Задания</h3>
+                        <p class="stat-value">15</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3>Средний балл</h3>
+                        <p class="stat-value">4.3</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <div class="section-header">
+                    <h2>Мои курсы</h2>
+                    <button class="btn btn-primary" onclick="alert('Создание курса')">+ Создать курс</button>
+                </div>
+                <div class="courses-grid">
+                    <div class="course-card teacher-course">
+                        <div class="course-header">
+                            <h3>Математика 10 класс</h3>
+                            <span class="badge badge-blue">24 ученика</span>
+                        </div>
+                        <p class="course-description">Алгебра и геометрия</p>
+                        <div class="course-actions">
+                            <button class="btn btn-secondary btn-small">Управление</button>
+                            <button class="btn btn-outline btn-small">Статистика</button>
+                        </div>
+                    </div>
+
+                    <div class="course-card teacher-course">
+                        <div class="course-header">
+                            <h3>Математика 11 класс</h3>
+                            <span class="badge badge-green">18 учеников</span>
+                        </div>
+                        <p class="course-description">Подготовка к экзаменам</p>
+                        <div class="course-actions">
+                            <button class="btn btn-secondary btn-small">Управление</button>
+                            <button class="btn btn-outline btn-small">Статистика</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Последние работы на проверке</h2>
+                <div class="assignments-list">
+                    <div class="assignment-item">
+                        <div class="assignment-info">
+                            <h4>Иванов Иван</h4>
+                            <p>Контрольная работа по алгебре</p>
+                        </div>
+                        <button class="btn btn-primary btn-small">Проверить</button>
+                    </div>
+                    <div class="assignment-item">
+                        <div class="assignment-info">
+                            <h4>Петрова Мария</h4>
+                            <p>Домашнее задание №15</p>
+                        </div>
+                        <button class="btn btn-primary btn-small">Проверить</button>
+                    </div>
+                    <div class="assignment-item">
+                        <div class="assignment-info">
+                            <h4>Сидоров Петр</h4>
+                            <p>Тест по геометрии</p>
+                        </div>
+                        <button class="btn btn-primary btn-small">Проверить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
